@@ -23,21 +23,17 @@ class CruiseControlTest {
 		cruiseControl = new CruiseControl(speedometer);
 	}
 	
-	// ========== TESTS DE INICIALIZACION ==========
 	
 	@Test
 	public void testInicializacionSpeedSetEsNull() {
-		// Al inicializar, speedSet debe ser null
 		assertNull(cruiseControl.getSpeedSet());
 	}
 	
 	@Test
 	public void testInicializacionSpeedLimitEsNull() {
-		// Al inicializar, speedLimit debe ser null
 		assertNull(cruiseControl.getSpeedLimit());
 	}
 	
-	// ========== TESTS DE setSpeedSet VALIDO ==========
 	
 	@Test
 	public void testSetSpeedSetPositivo() throws Exception {
@@ -47,7 +43,6 @@ class CruiseControlTest {
 	
 	@Test
 	public void testSetSpeedSetValorUno() throws Exception {
-		// El valor mínimo válido es 1 (estrictamente mayor que cero)
 		cruiseControl.setSpeedSet(1);
 		assertEquals(1, cruiseControl.getSpeedSet());
 	}
@@ -60,17 +55,14 @@ class CruiseControlTest {
 	
 	@Test
 	public void testSetSpeedSetSinSpeedLimitEstablecido() throws Exception {
-		// Si no hay speedLimit, cualquier valor positivo es válido
 		assertNull(cruiseControl.getSpeedLimit());
 		cruiseControl.setSpeedSet(150);
 		assertEquals(150, cruiseControl.getSpeedSet());
 	}
 	
-	// ========== TESTS DE IncorrectSpeedSetException ==========
 	
 	@Test
 	public void testSetSpeedSetCeroLanzaExcepcion() {
-		// speedSet = 0 debe lanzar IncorrectSpeedSetException
 		assertThrows(IncorrectSpeedSetException.class, () -> {
 			cruiseControl.setSpeedSet(0);
 		});
@@ -78,7 +70,6 @@ class CruiseControlTest {
 	
 	@Test
 	public void testSetSpeedSetNegativoLanzaExcepcion() {
-		// speedSet negativo debe lanzar IncorrectSpeedSetException
 		assertThrows(IncorrectSpeedSetException.class, () -> {
 			cruiseControl.setSpeedSet(-10);
 		});
@@ -97,21 +88,17 @@ class CruiseControlTest {
 			cruiseControl.setSpeedSet(0);
 			fail("Debería haber lanzado IncorrectSpeedSetException");
 		} catch (IncorrectSpeedSetException e) {
-			// Verificar que speedSet sigue siendo null
 			assertNull(cruiseControl.getSpeedSet());
 		} catch (Exception e) {
 			fail("Lanzó excepción incorrecta: " + e.getClass().getName());
 		}
 	}
 	
-	// ========== TESTS DE SpeedSetAboveSpeedLimitException ==========
 	
 	@Test
 	public void testSetSpeedSetMayorQueSpeedLimitLanzaExcepcion() {
-		// Establecer límite primero
 		cruiseControl.setSpeedLimit(100);
 		
-		// Intentar establecer speedSet mayor que speedLimit
 		assertThrows(SpeedSetAboveSpeedLimitException.class, () -> {
 			cruiseControl.setSpeedSet(101);
 		});
@@ -134,18 +121,15 @@ class CruiseControlTest {
 			cruiseControl.setSpeedSet(150);
 			fail("Debería haber lanzado SpeedSetAboveSpeedLimitException");
 		} catch (SpeedSetAboveSpeedLimitException e) {
-			// Verificar que speedSet sigue siendo null
 			assertNull(cruiseControl.getSpeedSet());
 		} catch (Exception e) {
 			fail("Lanzó excepción incorrecta: " + e.getClass().getName());
 		}
 	}
 	
-	// ========== TESTS DE speedSet CON speedLimit ==========
 	
 	@Test
 	public void testSetSpeedSetIgualASpeedLimit() throws Exception {
-		// speedSet puede ser igual a speedLimit
 		cruiseControl.setSpeedLimit(100);
 		cruiseControl.setSpeedSet(100);
 		assertEquals(100, cruiseControl.getSpeedSet());
@@ -153,7 +137,6 @@ class CruiseControlTest {
 	
 	@Test
 	public void testSetSpeedSetMenorQueSpeedLimit() throws Exception {
-		// speedSet puede ser menor que speedLimit
 		cruiseControl.setSpeedLimit(100);
 		cruiseControl.setSpeedSet(80);
 		assertEquals(80, cruiseControl.getSpeedSet());
@@ -165,9 +148,7 @@ class CruiseControlTest {
 		cruiseControl.setSpeedSet(10);
 		assertEquals(10, cruiseControl.getSpeedSet());
 	}
-	
-	// ========== TESTS DE CASOS LIMITE ==========
-	
+		
 	@Test
 	public void testSetSpeedSetJustoPorDebajoDeSpeedLimit() throws Exception {
 		cruiseControl.setSpeedLimit(100);
@@ -198,11 +179,9 @@ class CruiseControlTest {
 	
 	@Test
 	public void testEstablecerSpeedLimitDespuesDeSpeedSet() throws Exception {
-		// Primero establecer speedSet
 		cruiseControl.setSpeedSet(80);
 		assertEquals(80, cruiseControl.getSpeedSet());
 		
-		// Luego establecer speedLimit (no debería afectar el speedSet ya establecido)
 		cruiseControl.setSpeedLimit(100);
 		assertEquals(80, cruiseControl.getSpeedSet());
 	}
