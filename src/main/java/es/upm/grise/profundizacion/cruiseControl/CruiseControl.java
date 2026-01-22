@@ -4,59 +4,43 @@ import es.upm.grise.profundizacion.exceptions.IncorrectSpeedSetException;
 import es.upm.grise.profundizacion.exceptions.SpeedSetAboveSpeedLimitException;
 
 public class CruiseControl {
-	
-	@SuppressWarnings("unused")
-	private Speedometer speedometer;
-	private Integer speedSet;
-	private Integer speedLimit;
 
-	/*
-	 * Constructor
-	 */
-	public CruiseControl(Speedometer speedometer) {
-		
-		this.speedometer = speedometer;
-		this.speedSet = null;
-		this.speedLimit = null;
-		
-	}
-	
-	/*
-	 * Method to test
-	 */
-	public void setSpeedSet(int speedSet) throws SpeedSetAboveSpeedLimitException, IncorrectSpeedSetException {
-		
-		if(speedSet <= 0 )
-			throw new IncorrectSpeedSetException();
-		
-		if(speedLimit != null) {
-			if(speedSet > speedLimit)
-				throw new SpeedSetAboveSpeedLimitException();
-		}
-		
-		this.speedSet = speedSet;
-		
-	}
+    private int speedSet;    
+    private Integer speedLimit; 
 
-	/*
-	 * Other setters & getters
-	 */
-	public Integer getSpeedLimit() {
-		
-		return speedLimit;
-		
-	}
+    /**
+     * @param speedSet 
+     * @throws IncorrectSpeedSetException 
+     * @throws SpeedSetAboveSpeedLimitException 
+     */
+    public void setSpeedSet(int speedSet) 
+            throws IncorrectSpeedSetException, SpeedSetAboveSpeedLimitException {
+        
+        
+        if (speedSet <= 0) {
+            throw new IncorrectSpeedSetException("La velocidad debe ser mayor que cero.");
+        }
 
-	public void setSpeedLimit(Integer speedLimit) {
-		
-		this.speedLimit = speedLimit;
-		
-	}
+        
+        if (speedLimit != null && speedSet > speedLimit) {
+            throw new SpeedSetAboveSpeedLimitException("La velocidad deseada supera el límite establecido.");
+        }
 
-	public Integer getSpeedSet() {
-		
-		return speedSet;
-		
-	}
+        
+        this.speedSet = speedSet;
+    }
 
+    
+    public void setSpeedLimit(int speedLimit) {
+        this.speedLimit = speedLimit;
+    }
+
+    public int getSpeedSet() {
+        return speedSet;
+    }
+
+
+    public Integer getSpeedLimit() {
+        return speedLimit;
+    }
 }
