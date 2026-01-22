@@ -1,2 +1,6 @@
 # Cruiser
-Complete code for the Cruiser task - Testing Bias experiment 
+
+Complete code for the Cruiser task - Testing Bias experiment
+
+Bryan Gudino
+
