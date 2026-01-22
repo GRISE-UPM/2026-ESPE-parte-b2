@@ -9,7 +9,6 @@ public class CruiseControl {
     private Integer speedLimit; 
 
     /**
-     * Establece la velocidad deseada por el conducttor
      * @param speedSet 
      * @throws IncorrectSpeedSetException 
      * @throws SpeedSetAboveSpeedLimitException 
