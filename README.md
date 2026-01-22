@@ -1,2 +1,4 @@
-# Cruiser
-Complete code for the Cruiser task - Testing Bias experiment 
+Altamirano Pineda Ricardo Xavier 
+
+Parte B2
+
